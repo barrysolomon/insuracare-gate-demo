@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="title.quote">Auto quote — Insuracare</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="shell">
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brandbar">
+        <svg class="emblem logo" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <path d="M22 2 40 9v14c0 9.5-7.3 16.6-18 19C11.3 39.6 4 32.5 4 23V9L22 2Z" fill="#C8102E" stroke="#1B1512" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M22 8.5 34 13v9.6c0 6.6-5 11.6-12 13.4-7-1.8-12-6.8-12-13.4V13L22 8.5Z" fill="#F2A900"/>
+          <path d="M24.5 12.5 14 24h6.4l-1 8L30 20.5h-6.4l.9-8Z" fill="#1B1512"/>
+        </svg>
+        <span class="wordmark"><b>Insuracare</b><span data-i18n="brand.tagline">Protection, Perfected</span></span>
+      </div>
+      <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:nav.aria">
+        <a class="navlink" href="dashboard.html" data-i18n="nav.overview">Overview</a>
+        <a class="navlink" href="#policies" data-i18n="nav.policies">Policies</a>
+        <a class="navlink" href="#claims" data-i18n="nav.claims">Claims</a>
+        <a class="navlink" href="documents.html" data-i18n="common.documents">Documents</a>
+        <a class="navlink is-active" href="index.html" data-i18n="nav.quote">Get a quote</a>
+      </nav>
+      <div class="who">
+        <span class="avatar">RP</span>
+        <span class="who-name">R. Parr</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="wrap">
+
+      <p class="eyebrow" data-i18n="quote.eyebrow">New business · Personal auto, super household</p>
+      <h1 class="h1" data-i18n="quote.heading">Auto policy quote</h1>
+      <p class="lede" data-i18n="quote.lede">Tell us about the primary driver and vehicle. Takes about two minutes, and we
+        never ask what happened to the last one.</p>
+
+      <div class="card card-cut">
+        <form id="quoteForm" data-testid="quote-form" novalidate>
+
+          <div class="section">
+            <h2 class="h2" data-i18n="quote.driver">Driver information</h2>
+            <div class="grid">
+              <div class="field">
+                <label class="lbl" for="firstName" data-i18n="quote.firstName">First name</label>
+                <input class="ctl" type="text" id="firstName" name="firstName"
+                       data-testid="first-name" placeholder="Robert" autocomplete="given-name">
+              </div>
+              <div class="field">
+                <label class="lbl" for="lastName" data-i18n="quote.lastName">Last name</label>
+                <input class="ctl" type="text" id="lastName" name="lastName"
+                       data-testid="last-name" placeholder="Parr" autocomplete="family-name">
+              </div>
+            </div>
+            <div class="grid" style="margin-top:16px">
+              <div class="field">
+                <label class="lbl" for="email" data-i18n="quote.email">Email address</label>
+                <input class="ctl" type="email" id="email" name="email"
+                       data-testid="email" placeholder="r.parr@example.com" autocomplete="email">
+              </div>
+              <div class="field">
+                <label class="lbl" for="dob" data-i18n="quote.dob">Date of birth</label>
+                <input class="ctl" type="text" id="dob" name="dob"
+                       data-testid="dob" placeholder="MM/DD/YYYY" data-i18n-attr="placeholder:quote.dobPlaceholder">
+              </div>
+              <div class="field field-sm">
+                <label class="lbl" for="zip" data-i18n="quote.zip">ZIP code</label>
+                <input class="ctl" type="text" id="zip" name="zip"
+                       data-testid="zip" placeholder="80301" inputmode="numeric">
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2 class="h2" data-i18n="quote.vehicle">Vehicle</h2>
+            <div class="grid">
+              <div class="field field-sm">
+                <label class="lbl" for="vehicleYear" data-i18n="quote.vehicleYear">Vehicle year</label>
+                <select class="ctl" id="vehicleYear" name="vehicleYear" data-testid="vehicle-year">
+                  <option value="" data-i18n="quote.select">Select</option>
+                  <option>2019</option><option>2020</option><option>2021</option>
+                  <option>2022</option><option>2023</option><option>2024</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="lbl" for="vehicleMake" data-i18n="quote.vehicleMake">Vehicle make</label>
+                <input class="ctl" type="text" id="vehicleMake" name="vehicleMake"
+                       data-testid="vehicle-make" placeholder="Incredibile">
+              </div>
+              <div class="field">
+                <label class="lbl" for="vin" data-i18n="quote.vin">VIN (optional)</label>
+                <input class="ctl" type="text" id="vin" name="vin"
+                       data-testid="vin" placeholder="1NCRD8L3M0B1L3007">
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2 class="h2" data-i18n="quote.coverage">Coverage</h2>
+            <div class="opts" role="radiogroup" aria-label="Coverage level" data-i18n-attr="aria-label:quote.coverageAria">
+              <span class="opt">
+                <input type="radio" id="covBasic" name="coverage" value="basic">
+                <label class="optlbl" for="covBasic" data-i18n="quote.basic">Basic</label>
+              </span>
+              <span class="opt">
+                <input type="radio" id="covStandard" name="coverage" value="standard">
+                <label class="optlbl" for="covStandard" data-i18n="quote.standard">Standard</label>
+              </span>
+              <span class="opt">
+                <input type="radio" id="covPremium" name="coverage" value="premium">
+                <label class="optlbl" for="covPremium" data-i18n="quote.premium">Premium</label>
+              </span>
+            </div>
+            <div class="check" style="margin-top:18px">
+              <input type="checkbox" id="paperless" name="paperless" data-testid="paperless">
+              <label class="optlbl" for="paperless" data-i18n="quote.paperless">Paperless billing</label>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2 class="h2" id="documentsHeading" data-i18n="quote.docsHeading">Additional documentation</h2>
+            <div class="upload">
+              <input class="upload-input" type="file" id="documents" name="documents"
+                     data-testid="documents" aria-labelledby="documentsHeading"
+                     aria-describedby="documentsHint" multiple accept=".pdf,.jpg,.jpeg,.png">
+              <label class="btn btn-sm btn-gold" for="documents" data-i18n="quote.docsChoose">Choose files</label>
+              <span class="upload-list" id="documentsList" data-testid="documents-list" data-i18n="quote.docsNone">No files attached</span>
+            </div>
+            <p class="note upload-hint" id="documentsHint" data-i18n="quote.docsHint">Optional. Prior declarations page, driver's
+              license or vehicle photos. PDF, JPG or PNG.</p>
+          </div>
+
+          <div class="actions">
+            <button class="btn" type="submit" id="submitQuote" data-testid="submit-quote" data-i18n="quote.submit">Get quote</button>
+            <span class="note" data-i18n="quote.noCredit">No credit check required.</span>
+          </div>
+
+        </form>
+
+        <div class="result" id="result" data-testid="result"></div>
+        <!-- The quote as a PDF (see /quote-pdf.js): shown with the result banner. View opens
+             it in the browser's PDF viewer; Download saves it. Both hrefs are filled in
+             when the quote is generated. -->
+        <div class="pdf-links" id="pdfLinks" data-testid="pdf-links" style="display:none;margin-top:16px">
+          <a class="btn" id="viewPdf" data-testid="view-pdf" target="_blank" rel="noopener" data-i18n="quote.viewPdf">View quote PDF</a>
+          <a class="btn btn-gold" id="downloadPdf" data-testid="download-pdf" style="margin-left:12px" data-i18n="quote.downloadPdf">Download PDF</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span data-i18n="footer.copyright">&copy; 2026 Insuracare Mutual. Coverage subject to policy terms.</span>
+      <span class="ver" data-i18n="footer.build" data-i18n-vars='{"version":"v1.2.0.0"}'>Build v1.2.0.0</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="/quote-engine.js"></script>
+<script src="result.js"></script>
+<script>
+  document.getElementById('quoteForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    window.showQuoteResult();
+  });
+  // Additional documentation: list the chosen file names next to the button.
+  document.getElementById('documents').addEventListener('change', function () {
+    var names = Array.prototype.map.call(this.files, function (f) { return f.name; });
+    var list = document.getElementById('documentsList');
+    list.textContent = names.length ? names.join(', ') : 'No files attached';
+    if (names.length) list.removeAttribute('data-i18n');
+    else { list.setAttribute('data-i18n', 'quote.docsNone'); if (window.i18n) window.i18n.apply(list); }
+  });
+</script>
+<script>(function(){var f=function(){document.documentElement.classList.toggle('clean',location.hash==='#clean')};f();addEventListener('hashchange',f)})();</script>
+<script src="/quote-pdf-layout.js"></script>
+<script src="quote-pdf-build.js"></script>
+<script src="/quote-pdf.js"></script>
+<script src="/i18n.js"></script>
+<script src="/switcher.js"></script>
+</body>
+</html>

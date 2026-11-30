@@ -1,0 +1,31 @@
+@font-face{font-family:"Roboto";src:url("/v1/fonts/roboto-latin-wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+body{font-family:"Roboto",Helvetica,Arial,sans-serif}
+.uw-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  background:var(--ink);color:var(--cream);padding:16px 28px;position:sticky;top:0;z-index:5}
+.uw-head h1{margin:0;font-size:24px}
+.uw-sub{margin:0;color:var(--cream-2)}
+.uw-actions{display:flex;gap:10px}
+.uw-btn{border:2px solid var(--line-dk);background:var(--paper);color:var(--ink);padding:8px 16px;border-radius:6px;
+  font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.uw-primary{background:var(--red);color:#fff;border-color:var(--red-dk)}
+.uw-main{max-width:980px;margin:0 auto;padding:20px 20px 60px}
+.uw-card{background:var(--paper);border:2px solid var(--line-dk);border-radius:8px;box-shadow:var(--shadow);padding:16px 20px;margin:0 0 18px}
+.uw-card h2{margin:0 0 10px;font-size:20px}
+.uw-card h3{margin:14px 0 6px;font-size:15px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.uw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 16px}
+.uw-field{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--ink-2)}
+.uw-field input[type=text],.uw-field select,#try-payload{border:1px solid var(--line);border-radius:4px;padding:6px 8px;background:#fff;color:var(--ink);font-size:15px}
+.uw-field input[type=checkbox]{width:20px;height:20px;align-self:flex-start}
+.uw-warn{color:#8a5a00;background:#fff3cd;border-radius:4px;padding:2px 6px;font-size:12px}
+.uw-warn:empty{display:none}
+.uw-bad{border-color:var(--red)!important}
+.uw-errors{list-style:none;color:var(--red-dk);padding:0;margin:0 0 12px;font-weight:700}
+.uw-errors li{background:#fde8ea;border:1px solid var(--red);border-radius:4px;padding:6px 10px;margin-bottom:4px}
+.uw-status{color:var(--ok);font-weight:700;min-height:22px;margin-bottom:6px}
+.uw-note{color:var(--ink-2);margin:0 0 8px;font-size:14px}
+#try-payload{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:13px;margin-bottom:10px}
+#try-response{background:var(--ink);color:var(--cream);padding:12px;border-radius:6px;overflow:auto;font-size:13px;max-height:320px}
+#try-response:empty{display:none}
+#try-rows{border-collapse:collapse;width:100%;margin-top:10px}
+#try-rows th,#try-rows td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
+#try-rows td:last-child,#try-rows th:last-child{text-align:right}

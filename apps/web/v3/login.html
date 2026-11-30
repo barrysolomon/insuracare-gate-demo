@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="title.signin">Sign in — Insuracare</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="login-page">
+  <div class="login-box">
+
+    <div class="login-head">
+      <div class="brandbar">
+        <svg class="emblem logo" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <path d="M22 2 40 9v14c0 9.5-7.3 16.6-18 19C11.3 39.6 4 32.5 4 23V9L22 2Z" fill="#C8102E" stroke="#1B1512" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M22 8.5 34 13v9.6c0 6.6-5 11.6-12 13.4-7-1.8-12-6.8-12-13.4V13L22 8.5Z" fill="#F2A900"/>
+          <path d="M24.5 12.5 14 24h6.4l-1 8L30 20.5h-6.4l.9-8Z" fill="#1B1512"/>
+        </svg>
+        <span class="wordmark"><b>Insuracare</b><span data-i18n="brand.tagline">Protection, Perfected</span></span>
+      </div>
+      <h1 class="login-title" data-i18n="login.heading">Member sign in</h1>
+      <p class="login-sub" data-i18n="login.tagline_v3">Coverage, claims and quotes for the extraordinarily accident-prone.</p>
+    </div>
+
+    <div class="card card-cut">
+      <form id="signinForm" data-testid="signin-form" novalidate>
+
+        <div class="field" style="margin-bottom:18px">
+          <label class="lbl" for="memberId" data-i18n="login.memberId">Member ID or email</label>
+          <input class="ctl" type="text" id="memberId" name="memberId"
+                 data-testid="member-id" placeholder="member@example.com" autocomplete="username">
+        </div>
+
+        <div class="field" style="margin-bottom:18px">
+          <label class="lbl" for="password" data-i18n="login.password">Password</label>
+          <input class="ctl" type="password" id="password" name="password"
+                 data-testid="password" placeholder="Enter your password" autocomplete="current-password" data-i18n-attr="placeholder:login.passwordPlaceholder">
+        </div>
+
+        <div class="rowsplit" style="margin-bottom:22px">
+          <span class="check">
+            <input type="checkbox" id="remember" name="remember" data-testid="remember">
+            <label class="optlbl" for="remember" data-i18n="login.remember">Remember this device</label>
+          </span>
+          <a class="link" href="#recover" data-testid="forgot" data-i18n="login.forgot">Forgot your password?</a>
+        </div>
+
+        <button class="btn btn-wide" type="submit" id="signIn" data-testid="sign-in" data-i18n="login.submit">Sign in</button>
+      </form>
+
+      <div class="hr" data-i18n="login.or">or</div>
+
+      <a class="btn btn-gold btn-wide" href="#enroll" data-testid="enroll"
+         style="text-decoration:none" data-i18n="login.enroll">Create an account</a>
+    </div>
+
+    <p class="note" style="text-align:center;margin:20px 0 0" data-i18n-html="login.claimsLine">
+      Claims line staffed 24/7, because incidents rarely wait: <strong>1-800-555-0142</strong>.
+    </p>
+
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<script>
+  document.getElementById('signinForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    location.href = 'dashboard.html';
+  });
+</script>
+<script>(function(){var f=function(){document.documentElement.classList.toggle('clean',location.hash==='#clean')};f();addEventListener('hashchange',f)})();</script>
+<script src="/i18n.js"></script>
+<script src="/switcher.js"></script>
+</body>
+</html>

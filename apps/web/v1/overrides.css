@@ -1,0 +1,3 @@
+/* Site-wide overrides, loaded after shared.css on the quote and dashboard pages.
+   Empty on main. The visual-gate demo (demo/VISUAL-GATE-DEMO.md) writes its changes here
+   with npm run demo:gate:bug / demo:gate:change, and takes them out with demo:gate:reset. */

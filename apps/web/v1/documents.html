@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="title.documents">Documents — Insuracare</title>
+<link rel="stylesheet" href="shared.css">
+<style>.docmeta{font-size:12px;color:var(--ink-2)}.docactions,.docdate{white-space:nowrap}.doclink{margin-right:12px;font-weight:600;color:var(--red-dk);cursor:pointer;text-decoration:underline}.docsplit{position:relative;display:inline-flex;vertical-align:middle;border:1.5px solid var(--red-dk);border-radius:4px}.docsplit .doclink{margin:0;padding:2px 8px;text-decoration:none}.docsplit-caret{all:unset;padding:2px 7px;border-left:1.5px solid var(--red-dk);color:var(--red-dk);font-weight:700;cursor:pointer}.docsplit .doclink:focus-visible,.docsplit-caret:focus-visible{outline:2px solid var(--red-dk);outline-offset:2px}.docsplit-menu{position:absolute;right:-1.5px;top:calc(100% + 4px);z-index:5;min-width:100%;padding:4px 0;background:var(--paper);border:1.5px solid var(--red-dk);border-radius:4px;box-shadow:var(--shadow)}.docsplit-menu[hidden]{display:none}tbody tr:last-child .docsplit-menu{top:auto;bottom:calc(100% + 4px)}.docsplit-item{display:block;padding:4px 12px;font-weight:600;color:var(--red-dk);cursor:pointer;text-decoration:none}.docsplit-item:hover,.docsplit-item:focus-visible{background:var(--red-dk);color:#fff;outline:none}</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="shell">
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brandbar">
+        <svg class="emblem logo" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <path d="M22 2 40 9v14c0 9.5-7.3 16.6-18 19C11.3 39.6 4 32.5 4 23V9L22 2Z" fill="#C8102E" stroke="#1B1512" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M22 8.5 34 13v9.6c0 6.6-5 11.6-12 13.4-7-1.8-12-6.8-12-13.4V13L22 8.5Z" fill="#F2A900"/>
+          <path d="M24.5 12.5 14 24h6.4l-1 8L30 20.5h-6.4l.9-8Z" fill="#1B1512"/>
+        </svg>
+        <span class="wordmark"><b>Insuracare</b><span data-i18n="brand.tagline">Protection, Perfected</span></span>
+      </div>
+      <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:nav.aria">
+        <a class="navlink" href="dashboard.html" data-i18n="nav.overview">Overview</a>
+        <a class="navlink" href="#policies" data-i18n="nav.policies">Policies</a>
+        <a class="navlink" href="#claims" data-i18n="nav.claims">Claims</a>
+        <a class="navlink is-active" href="documents.html" aria-current="page" data-i18n="common.documents">Documents</a>
+        <a class="navlink" href="index.html" data-i18n="nav.quote">Get a quote</a>
+      </nav>
+      <div class="who">
+        <span class="avatar">RP</span>
+        <span class="who-name">R. Parr</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="wrap">
+
+      <p class="eyebrow" data-i18n="common.household">Household policy · Super tier</p>
+      <h1 class="h1" data-i18n="common.documents">Documents</h1>
+      <p class="lede" data-i18n="docs.lede">Claim decisions, invoices, receipts and policy notices: every letter we have sent about your household&rsquo;s heroics.</p>
+
+      <div class="card card-tight">
+        <div class="tablewrap">
+          <table class="table" data-testid="documents-table" data-documents>
+            <thead>
+              <tr>
+                <th class="th" scope="col" data-i18n="th.date">Date</th>
+                <th class="th" scope="col" data-i18n="common.document">Document</th>
+                <th class="th" scope="col" data-i18n="th.policy">Policy</th>
+                <th class="th" scope="col" data-i18n="th.amount">Amount</th>
+                <th class="th" scope="col" data-i18n="th.status">Status</th>
+                <th class="th" scope="col" aria-label="Actions" data-i18n-attr="aria-label:docs.actions"></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span data-i18n="footer.copyright">&copy; 2026 Insuracare Mutual. Coverage subject to policy terms.</span>
+      <span class="ver" data-i18n="footer.build" data-i18n-vars='{"version":"v1.0.0.0"}'>Build v1.0.0.0</span>
+    </div>
+  </footer>
+
+</div>
+<script>(function(){var f=function(){document.documentElement.classList.toggle('clean',location.hash==='#clean')};f();addEventListener('hashchange',f)})();</script>
+<script src="/documents-page.js"></script>
+<script src="/i18n.js"></script>
+<script src="/switcher.js"></script>
+</body>
+</html>

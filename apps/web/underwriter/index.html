@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underwriter settings | InsuraCare</title>
+<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="underwriter.css">
+</head>
+<body>
+<header class="uw-head">
+  <div>
+    <h1>Underwriter settings</h1>
+    <p class="uw-sub">Rules version <strong data-testid="rules-version" id="rules-version">-</strong></p>
+  </div>
+  <div class="uw-actions">
+    <button type="button" class="uw-btn uw-primary" data-testid="save" id="save">Save</button>
+    <button type="button" class="uw-btn" data-testid="reset" id="reset">Reset to defaults</button>
+  </div>
+</header>
+<main class="uw-main">
+  <div id="status" class="uw-status" role="status" data-testid="status"></div>
+  <ul id="errors" class="uw-errors" data-testid="errors"></ul>
+  <div id="sections"></div>
+  <section class="uw-card" id="try">
+    <h2>Try it</h2>
+    <p class="uw-note">Sends the payload to POST /api/quote exactly as written.</p>
+    <textarea id="try-payload" data-testid="try-payload" rows="12" spellcheck="false"></textarea>
+    <div><button type="button" class="uw-btn uw-primary" data-testid="try-send" id="try-send">Send</button></div>
+    <div id="try-error" class="uw-errors" data-testid="try-error"></div>
+    <pre id="try-response" data-testid="try-response"></pre>
+    <table id="try-rows" data-testid="try-rows"></table>
+  </section>
+</main>
+<script src="underwriter.js"></script>
+</body>
+</html>

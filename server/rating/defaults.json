@@ -1,0 +1,35 @@
+{
+  "rulesVersion": 1,
+  "coverage": {
+    "basic": { "baseAnnual": 800, "liabilityLimit": 25000, "deductibleOptions": [500, 1000, 2000], "defaultDeductible": 1000, "deductibleAdjust": { "500": 8, "1000": 0, "2000": -10 } },
+    "standard": { "baseAnnual": 1200, "liabilityLimit": 100000, "deductibleOptions": [250, 500, 1000], "defaultDeductible": 500, "deductibleAdjust": { "250": 10, "500": 0, "1000": -12 } },
+    "premium": { "baseAnnual": 1700, "liabilityLimit": 300000, "deductibleOptions": [0, 250, 500], "defaultDeductible": 250, "deductibleAdjust": { "0": 15, "250": 0, "500": -8 } }
+  },
+  "ageBands": [
+    { "maxAge": 24, "factor": 1.6 },
+    { "maxAge": 29, "factor": 1.25 },
+    { "maxAge": 64, "factor": 1.0 },
+    { "maxAge": 120, "factor": 1.2 }
+  ],
+  "territory": { "default": 1.1, "prefixes": { "100": 1.35, "902": 1.25, "606": 1.2, "787": 1.05, "590": 0.9 } },
+  "vehicleAgeBands": [
+    { "maxAge": 2, "factor": 1.15 },
+    { "maxAge": 7, "factor": 1.0 },
+    { "maxAge": 15, "factor": 0.9 },
+    { "maxAge": 99, "factor": 0.8 }
+  ],
+  "addOns": {
+    "rental": { "label": "Rental reimbursement", "annual": 60, "coverages": ["basic", "standard", "premium"] },
+    "roadside": { "label": "Roadside assistance", "annual": 36, "coverages": ["basic", "standard", "premium"] },
+    "gap": { "label": "Gap coverage", "percentOfBase": 6, "coverages": ["premium"] },
+    "glass": { "label": "Glass coverage", "annual": 48, "coverages": ["standard", "premium"] },
+    "rideshare": { "label": "Rideshare coverage", "percentOfBase": 10, "coverages": ["standard", "premium"] }
+  },
+  "paperlessDiscountPct": 5,
+  "fees": 60,
+  "referral": { "minAge": 21, "maxVehicleAge": 20 },
+  "decline": { "minAge": 18 },
+  "defaults": { "coverage": "standard", "age": 35, "vehicleAge": 5, "zip": "30301", "paperless": false },
+  "underwritingMistake": "none",
+  "exposeMistake": true
+}

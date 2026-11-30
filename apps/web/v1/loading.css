@@ -1,0 +1,35 @@
+/* Quote loading states (result.js): 1 button loader, 2 content skeleton, 3 loaded.
+   Kept out of shared.css so the Figma-drift answer key for shared.css is untouched.
+   Square dots and flat bars, no curves: the brand is square-cornered, and straight edges
+   compare pixel-for-pixel with the Figma variants. Motion stops under prefers-reduced-motion,
+   which is how tests/playwright/figma-loading-states.spec.js gets a still frame. */
+
+/* 1. button loader: label hidden (the button keeps its size), three dots centred */
+.btn.is-loading{position:relative;color:transparent;cursor:progress}
+.btn.is-loading::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:6px;height:6px;margin:-3px 0 0 -3px;
+  background:#fff;
+  box-shadow:-12px 0 0 rgba(255,255,255,.45),12px 0 0 rgba(255,255,255,.45);
+  animation:ic-dots 900ms steps(1) infinite;
+}
+@keyframes ic-dots{
+  0%  {box-shadow:-12px 0 0 #fff,12px 0 0 rgba(255,255,255,.45);background:rgba(255,255,255,.45)}
+  33% {box-shadow:-12px 0 0 rgba(255,255,255,.45),12px 0 0 rgba(255,255,255,.45);background:#fff}
+  66% {box-shadow:-12px 0 0 rgba(255,255,255,.45),12px 0 0 #fff;background:rgba(255,255,255,.45)}
+}
+
+/* 2. content skeleton: the result banner's box, neutral, with two placeholder bars */
+.result.is-skeleton{
+  display:flex;align-items:center;gap:12px;
+  background:var(--cream);border-color:var(--line);
+}
+.sk-bar{display:block;height:12px;margin:3px 0;background:var(--line)}
+.sk-wide{width:320px}
+.sk-narrow{width:160px}
+.result.is-skeleton .sk-bar{animation:ic-pulse 1.2s ease-in-out infinite}
+@keyframes ic-pulse{50%{opacity:.5}}
+
+@media (prefers-reduced-motion: reduce){
+  .btn.is-loading::after,.result.is-skeleton .sk-bar{animation:none}
+}

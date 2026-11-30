@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in — Insuracare</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<div class="si-backdrop" aria-hidden="true">
+  <img class="si-glow-gold" src="assets/sign-in-glow-gold.svg" width="2400" height="1200" alt="">
+  <img class="si-glow-red" src="assets/sign-in-glow-red.svg" width="1800" height="1040" alt="">
+  <img class="si-sunburst" src="assets/sign-in-sunburst.png" width="1100" height="1100" alt="">
+</div>
+
+<main class="login-page">
+  <div class="login-box">
+
+    <header class="login-head">
+      <div class="brandbar">
+        <img class="emblem logo" src="assets/sign-in-emblem.svg" width="44" height="44" alt="">
+        <span class="wordmark"><b>Insuracare</b><span>Protection, Perfected</span></span>
+      </div>
+      <h1 class="login-title">Member sign in</h1>
+      <p class="login-sub">Policies, claims and quotes for the extraordinarily accident-prone.</p>
+    </header>
+
+    <section class="card card-cut">
+      <form id="signinForm" class="si-form" data-testid="signin-form" novalidate>
+        <div class="field">
+          <label class="lbl" for="memberId">Member ID or email</label>
+          <input class="ctl" type="text" id="memberId" name="memberId" data-testid="member-id"
+                 placeholder="member@example.com" autocomplete="username">
+        </div>
+        <div class="field">
+          <label class="lbl" for="password">Password</label>
+          <input class="ctl" type="password" id="password" name="password" data-testid="password"
+                 placeholder="Enter your password" autocomplete="current-password">
+        </div>
+        <div class="rowsplit">
+          <label class="check">
+            <input type="checkbox" id="remember" name="remember" data-testid="remember">
+            <span class="si-check-lbl">Remember this device</span>
+          </label>
+          <a class="link" href="#recover" data-testid="forgot">Forgot your password?</a>
+        </div>
+        <div class="si-gap" aria-hidden="true"></div>
+        <button class="btn btn-wide" type="submit" id="signIn" data-testid="sign-in">Sign in</button>
+      </form>
+
+      <div class="hr">or</div>
+
+      <a class="btn btn-gold btn-wide" href="#enroll" data-testid="enroll">Create an account</a>
+    </section>
+
+    <p class="note si-note">Claims line staffed 24/7, because incidents rarely wait: <b>1-800-555-0142</b>.</p>
+
+  </div>
+</main>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<script>(function(){var f=function(){document.documentElement.classList.toggle('clean',location.hash==='#clean')};f();addEventListener('hashchange',f)})();</script>
+<script>
+  document.getElementById('signinForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    location.href = 'dashboard.html';
+  });
+</script>
+<script src="/i18n.js"></script>
+<script src="/switcher.js"></script>
+</body>
+</html>

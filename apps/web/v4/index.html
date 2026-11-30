@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insuracare — Auto policy quote</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="loading.css">
+</head>
+<body>
+
+<!-- Backdrop 240:286 -->
+<div class="q-backdrop" aria-hidden="true">
+  <img class="q-glow-gold" src="assets/quote-glow-gold.svg" width="2400" height="1200" alt="">
+  <img class="q-glow-red" src="assets/quote-glow-red.svg" width="1800" height="1040" alt="">
+  <img class="q-sunburst" src="assets/quote-sunburst.png" width="1100" height="1100" alt="">
+</div>
+
+<div class="shell">
+
+  <!-- Chrome/Top bar 8:39 -->
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brandbar">
+        <img class="emblem logo" src="assets/quote-emblem.svg" width="44" height="44" alt="">
+        <div class="wordmark">
+          <b>Insuracare</b>
+          <span>Protection, Perfected</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="navlink" href="dashboard.html">Overview</a>
+        <a class="navlink" href="#policies">Policies</a>
+        <a class="navlink" href="claim.html">Claims</a>
+        <a class="navlink" href="documents.html">Documents</a>
+        <a class="navlink is-active" href="index.html">Get a quote</a>
+      </nav>
+      <div class="who">
+        <span class="avatar">RP</span>
+        <span class="who-name">R. Parr</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 240:291 -->
+  <main class="main">
+    <div class="wrap">
+      <p class="eyebrow">New business · Personal auto, super household</p>
+      <h1 class="h1">Auto policy quote</h1>
+      <p class="lede">Tell us about the primary driver and vehicle. Takes about two minutes, and we never ask what happened to the last one.</p>
+
+      <!-- Card (cut) 240:296 -->
+      <form class="card card-cut q-card" id="quoteForm" data-testid="quote-form" novalidate>
+
+        <section class="section">
+          <h2 class="h2">Driver information</h2>
+          <div class="q-rows">
+            <div class="grid">
+              <div class="field">
+                <label class="lbl" for="firstName">First name</label>
+                <input class="ctl" type="text" id="firstName" name="firstName" data-testid="first-name" placeholder="Robert" autocomplete="given-name">
+              </div>
+              <div class="field">
+                <label class="lbl" for="lastName">Last name</label>
+                <input class="ctl" type="text" id="lastName" name="lastName" data-testid="last-name" placeholder="Parr" autocomplete="family-name">
+              </div>
+            </div>
+            <div class="grid">
+              <div class="field">
+                <label class="lbl" for="email">Email address</label>
+                <input class="ctl" type="email" id="email" name="email" data-testid="email" placeholder="r.parr@example.com" autocomplete="email">
+              </div>
+              <div class="field">
+                <label class="lbl" for="dob">Date of birth</label>
+                <input class="ctl" type="text" id="dob" name="dob" data-testid="dob" placeholder="MM/DD/YYYY">
+              </div>
+              <div class="field field-sm">
+                <label class="lbl" for="zip">ZIP code</label>
+                <input class="ctl" type="text" id="zip" name="zip" data-testid="zip" placeholder="80301" inputmode="numeric">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="h2">Vehicle</h2>
+          <div class="q-rows">
+            <div class="grid">
+              <div class="field field-sm">
+                <label class="lbl" for="vehicleYear">Vehicle year</label>
+                <select class="ctl" id="vehicleYear" name="vehicleYear" data-testid="vehicle-year">
+                  <option value="">Select</option>
+                  <option>2026</option>
+                  <option>2025</option>
+                  <option>2024</option>
+                  <option>2023</option>
+                  <option>2022</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="lbl" for="vehicleMake">Vehicle make</label>
+                <input class="ctl" type="text" id="vehicleMake" name="vehicleMake" data-testid="vehicle-make" placeholder="Incredibile">
+              </div>
+              <div class="field">
+                <label class="lbl" for="vin">VIN (optional)</label>
+                <input class="ctl" type="text" id="vin" name="vin" data-testid="vin" placeholder="1NCRD8L3M0B1L3007">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="h2">Coverage</h2>
+          <div class="q-options">
+            <div class="opts">
+              <div class="opt">
+                <input type="radio" id="covBasic" name="coverage" value="basic">
+                <label class="optlbl" for="covBasic">Basic</label>
+              </div>
+              <div class="opt">
+                <input type="radio" id="covStandard" name="coverage" value="standard">
+                <label class="optlbl" for="covStandard">Standard</label>
+              </div>
+              <div class="opt">
+                <input type="radio" id="covPremium" name="coverage" value="premium">
+                <label class="optlbl" for="covPremium">Premium</label>
+              </div>
+            </div>
+            <div class="check">
+              <input type="checkbox" id="paperless" name="paperless" data-testid="paperless">
+              <label class="optlbl" for="paperless">Paperless billing</label>
+            </div>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="btn" type="submit" id="submitQuote" data-testid="submit-quote">Get quote</button>
+          <span class="note">No credit check required.</span>
+        </div>
+      </form>
+
+      <!-- Post-submit banner (result.js) and PDF links (/quote-pdf.js): hidden until a quote exists -->
+      <div class="result" id="result" data-testid="result"></div>
+      <div class="pdf-links" id="pdfLinks" data-testid="pdf-links" style="display:none;margin-top:16px">
+        <a class="btn" id="viewPdf" data-testid="view-pdf" target="_blank" rel="noopener">View quote PDF</a>
+        <a class="btn btn-gold" id="downloadPdf" data-testid="download-pdf" style="margin-left:12px">Download PDF</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Chrome/Footer 8:64 -->
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 Insuracare Mutual. Coverage subject to policy terms.</span>
+      <span class="ver">Build v1.0.0.0</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>(function(){var f=function(){document.documentElement.classList.toggle('clean',location.hash==='#clean')};f();addEventListener('hashchange',f)})();</script>
+<script src="/quote-engine.js"></script>
+<script src="result.js"></script>
+<script>
+  document.getElementById('quoteForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    window.showQuoteResult();
+  });
+</script>
+<script src="/quote-pdf-layout.js"></script>
+<script src="quote-pdf-build.js"></script>
+<script src="/quote-pdf.js"></script>
+<script src="/i18n.js"></script>
+<script src="/switcher.js"></script>
+</body>
+</html>

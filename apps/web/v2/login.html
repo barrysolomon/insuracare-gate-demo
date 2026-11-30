@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="title.signin">Sign in — Insuracare</title>
+<link rel="stylesheet" href="shared.css">
+<style>ic-secure{display:block;width:100%}</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="login-page">
+  <div class="login-box">
+
+    <div class="login-head">
+      <div class="brandbar">
+        <svg class="emblem logo" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <path d="M22 2 40 9v14c0 9.5-7.3 16.6-18 19C11.3 39.6 4 32.5 4 23V9L22 2Z" fill="#1F4E9C" stroke="#1B1512" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M22 8.5 34 13v9.6c0 6.6-5 11.6-12 13.4-7-1.8-12-6.8-12-13.4V13L22 8.5Z" fill="#F2A900"/>
+          <path d="M24.5 12.5 14 24h6.4l-1 8L30 20.5h-6.4l.9-8Z" fill="#1B1512"/>
+        </svg>
+        <span class="wordmark"><b>Insuracare</b><span data-i18n="brand.tagline">Protection, Perfected</span></span>
+      </div>
+      <!-- MUTATION: h1 -> styled div. getByRole('heading') dies. -->
+      <div class="login-title" data-i18n="login.heading">Member sign in</div>
+      <div class="login-sub" data-i18n="login.tagline">Policies, claims and quotes for the extraordinarily accident-prone.</div>
+    </div>
+
+    <div class="card card-cut">
+      <!-- MUTATION: <form> -> <div>, id + testid renamed. Form-scoped locators die. -->
+      <div id="sx_frm" data-qa="sx_frm">
+
+        <div class="field" style="margin-bottom:18px">
+          <!-- MUTATION: <label for> -> plain div. getByLabel dies.
+               Placeholder left untouched, so getByPlaceholder SURVIVES. -->
+          <div class="lbl" data-i18n="login.memberId">Member ID or email</div>
+          <input class="ctl" type="text" id="sx_01" name="sx_01"
+                 data-qa="k1" placeholder="member@example.com" autocomplete="username">
+        </div>
+
+        <div class="field" style="margin-bottom:18px">
+          <!-- CONTROL: real <label for> preserved, moved inside an OPEN shadow root.
+               Playwright pierces open shadow DOM, so getByLabel SURVIVES here. -->
+          <ic-secure></ic-secure>
+        </div>
+
+        <div class="rowsplit" style="margin-bottom:22px">
+          <span class="check">
+            <input type="checkbox" id="sx_rm" name="sx_rm" data-qa="k3">
+            <!-- MUTATION: <label for> -> <span>. Checkbox loses its accessible name. -->
+            <span class="optlbl" data-i18n="login.remember">Remember this device</span>
+          </span>
+          <!-- MUTATION: <a href> -> <span>. getByRole('link') dies. -->
+          <span class="link" data-qa="k4" data-i18n="login.forgot">Forgot your password?</span>
+        </div>
+
+        <!-- MUTATION: <button type=submit> -> roleless <div>. getByRole('button') dies. -->
+        <div class="btn btn-wide" id="sx_go" data-qa="k5" tabindex="0" data-i18n="login.submit">Sign in</div>
+      </div>
+
+      <div class="hr" data-i18n="login.or">or</div>
+
+      <div class="btn btn-gold btn-wide" data-qa="k6" tabindex="0"
+           style="text-decoration:none" data-i18n="login.enroll">Create an account</div>
+    </div>
+
+    <p class="note" style="text-align:center;margin:20px 0 0" data-i18n-html="login.claimsLine">
+      Claims line staffed 24/7, because incidents rarely wait: <strong>1-800-555-0142</strong>.
+    </p>
+
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<script>
+  class IcSecure extends HTMLElement {
+    connectedCallback() {
+      this.attachShadow({ mode: 'open' }).innerHTML = `
+        <style>
+          :host{display:block;width:100%}
+          .lbl{display:block;margin:0 0 7px;
+               font:800 11px/1.5 "Roboto","Segoe UI",Helvetica,Arial,sans-serif;
+               letter-spacing:.13em;text-transform:uppercase;color:#4A3F38}
+          .ctl{width:100%;height:44px;padding:10px 13px;margin:0;box-sizing:border-box;
+               background:#EFE6D4;color:#1B1512;border:2px solid #1B1512;border-radius:0;
+               font:15px/20px "Roboto","Segoe UI",Helvetica,Arial,sans-serif;
+               appearance:none;-webkit-appearance:none}
+          .ctl::placeholder{color:#9A8C7C;opacity:1}
+          .ctl:focus{outline:3px solid #F2A900;outline-offset:0}
+        </style>
+        <label class="lbl" for="sx_pw" data-i18n="login.password">Password</label>
+        <input class="ctl" type="password" id="sx_pw"
+               placeholder="Enter your password" autocomplete="current-password" data-i18n-attr="placeholder:login.passwordPlaceholder">
+      `;
+    }
+  }
+  customElements.define('ic-secure', IcSecure);
+
+  function signIn() { location.href = 'dashboard.html'; }
+  var go = document.getElementById('sx_go');
+  go.addEventListener('click', signIn);
+  go.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); signIn(); }
+  });
+</script>
+<script>(function(){var f=function(){document.documentElement.classList.toggle('clean',location.hash==='#clean')};f();addEventListener('hashchange',f)})();</script>
+<script src="/i18n.js"></script>
+<script src="/switcher.js"></script>
+</body>
+</html>

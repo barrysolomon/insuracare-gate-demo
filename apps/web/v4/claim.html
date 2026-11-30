@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File a claim — Insuracare</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body class="cl-page">
+
+<div class="shell">
+
+  <div class="cl-backdrop" aria-hidden="true">
+    <img class="cl-glow-gold" src="assets/claim-glow-gold.svg" width="2400" height="1200" alt="">
+    <img class="cl-glow-red" src="assets/claim-glow-red.svg" width="1800" height="1040" alt="">
+    <img class="cl-sunburst" src="assets/claim-sunburst.png" width="1100" height="1100" alt="">
+  </div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brandbar">
+        <img class="emblem logo" src="assets/claim-emblem.svg" width="44" height="44" alt="">
+        <span class="wordmark"><b>Insuracare</b><span>Protection, Perfected</span></span>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a class="navlink" href="dashboard.html">Overview</a>
+        <a class="navlink" href="dashboard.html#policies">Policies</a>
+        <a class="navlink is-active" href="claim.html" aria-current="page">Claims</a>
+        <a class="navlink" href="documents.html">Documents</a>
+        <a class="navlink" href="index.html">Get a quote</a>
+      </nav>
+      <div class="who">
+        <span class="avatar">RP</span>
+        <span class="who-name">R. Parr</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="wrap">
+
+      <p class="eyebrow">Household policy · Super tier</p>
+      <h1 class="h1">File a claim</h1>
+      <p class="lede">Tell us what happened and add a few photos. We review every claim within two business days, and we have heard stranger stories than yours.</p>
+
+      <div class="cl-layout">
+
+        <section class="card cl-card cl-form-card" aria-labelledby="cl-details-h">
+          <h2 class="h2" id="cl-details-h">Claim details</h2>
+
+          <div class="result cl-done" id="cl-done" role="status" tabindex="-1" hidden>
+            <p>Claim submitted.</p>
+            <p>An adjuster will review it within two business days. We confirm by email.</p>
+          </div>
+
+          <form class="cl-form" id="cl-form" novalidate>
+            <div class="cl-row">
+              <div class="field cl-field">
+                <label class="lbl" for="cl-type">Claim type</label>
+                <span class="cl-select">
+                  <select class="ctl" id="cl-type" name="type" required aria-describedby="cl-type-err">
+                    <option value="" selected disabled hidden>Select a claim type</option>
+                    <option value="auto">Auto</option>
+                    <option value="home">Home</option>
+                    <option value="liability">Liability</option>
+                    <option value="umbrella">Umbrella</option>
+                    <option value="sitter">Sitter rider</option>
+                  </select>
+                </span>
+                <p class="cl-err" id="cl-type-err" hidden></p>
+              </div>
+              <div class="field cl-field">
+                <label class="lbl" for="cl-date">Incident date</label>
+                <input class="ctl" id="cl-date" name="date" type="text" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" required aria-describedby="cl-date-err">
+                <p class="cl-err" id="cl-date-err" hidden></p>
+              </div>
+            </div>
+
+            <div class="cl-field">
+              <label class="lbl" for="cl-desc">What happened?</label>
+              <textarea class="ctl cl-textarea" id="cl-desc" name="description" placeholder="Describe the incident in a few sentences" required aria-describedby="cl-desc-err"></textarea>
+              <p class="cl-err" id="cl-desc-err" hidden></p>
+            </div>
+
+            <div class="cl-field">
+              <span class="lbl" id="cl-photos-lbl">Photos</span>
+              <label class="cl-drop" for="cl-photos">
+                <b>Drag photos here or browse files</b>
+                <span>JPG or PNG, up to 10 MB each</span>
+                <input class="cl-file" id="cl-photos" name="photos" type="file" accept="image/jpeg,image/png" multiple aria-labelledby="cl-photos-lbl">
+              </label>
+            </div>
+
+            <div class="cl-actions">
+              <button class="btn" type="submit" id="cl-submit">Submit claim</button>
+              <span class="note">We confirm by email within two business days.</span>
+            </div>
+          </form>
+        </section>
+
+        <section class="card cl-card cl-status-card" aria-labelledby="cl-status-h">
+          <h2 class="h2" id="cl-status-h">Claim status</h2>
+          <div class="cl-step">
+            <img class="cl-marker" src="assets/claim-marker-submitted.svg" width="22" height="60" alt="">
+            <div class="cl-step-text">
+              <p class="cl-step-title">Submitted</p>
+              <p class="cl-step-desc">You send us the details above.</p>
+            </div>
+          </div>
+          <div class="cl-step">
+            <img class="cl-marker" src="assets/claim-marker-review.svg" width="22" height="60" alt="">
+            <div class="cl-step-text">
+              <p class="cl-step-title">In review</p>
+              <p class="cl-step-desc">An adjuster reads every word.</p>
+            </div>
+          </div>
+          <div class="cl-step">
+            <img class="cl-marker" src="assets/claim-marker-decision.svg" width="22" height="22" alt="">
+            <div class="cl-step-text">
+              <p class="cl-step-title">Decision</p>
+              <p class="cl-step-desc">Payment or next steps, by email.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; 2026 Insuracare Mutual. Coverage subject to policy terms.</span>
+      <span class="ver">Build v1.0.0.0</span>
+    </div>
+  </footer>
+
+</div>
+<script>(function(){var f=function(){document.documentElement.classList.toggle('clean',location.hash==='#clean')};f();addEventListener('hashchange',f)})();</script>
+<script>
+(function(){
+  var form=document.getElementById('cl-form');
+  var done=document.getElementById('cl-done');
+  if(!form||!done)return;
+  var type=document.getElementById('cl-type');
+  var date=document.getElementById('cl-date');
+  var desc=document.getElementById('cl-desc');
+
+  function show(ctl,msg){
+    var err=document.getElementById(ctl.id+'-err');
+    if(msg){ctl.setAttribute('aria-invalid','true');err.textContent=msg;err.hidden=false}
+    else{ctl.removeAttribute('aria-invalid');err.textContent='';err.hidden=true}
+    return !msg;
+  }
+  function dateError(v){
+    v=v.trim();
+    if(!v)return 'Enter the incident date.';
+    var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);
+    if(!m)return 'Use the format MM/DD/YYYY.';
+    var mo=+m[1],d=+m[2],y=+m[3],dt=new Date(y,mo-1,d);
+    if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return 'Enter a real calendar date.';
+    var today=new Date();today.setHours(0,0,0,0);
+    if(dt>today)return 'The incident date can’t be in the future.';
+    return '';
+  }
+  function check(ctl){
+    if(ctl===type)return show(type,type.value?'':'Choose a claim type.');
+    if(ctl===date)return show(date,dateError(date.value));
+    return show(desc,desc.value.trim()?'':'Tell us what happened.');
+  }
+  [type,date,desc].forEach(function(ctl){
+    ctl.addEventListener(ctl===type?'change':'input',function(){if(ctl.hasAttribute('aria-invalid'))check(ctl)});
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var bad=[type,date,desc].filter(function(ctl){return !check(ctl)});
+    if(bad.length){bad[0].focus();return}
+    form.hidden=true;
+    done.hidden=false;
+    done.classList.add('on');
+    done.focus();
+  });
+})();
+</script>
+<script src="/i18n.js"></script>
+<script src="/switcher.js"></script>
+</body>
+</html>

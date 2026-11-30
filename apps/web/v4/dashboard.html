@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Insuracare</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<div class="shell">
+  <div class="db-backdrop" aria-hidden="true">
+    <img class="db-glow-gold" src="assets/dashboard-glow-gold.svg" width="2400" height="1200" alt="">
+    <img class="db-glow-red" src="assets/dashboard-glow-red.svg" width="1800" height="1040" alt="">
+    <img class="db-sunburst" src="assets/dashboard-sunburst.png" width="1100" height="1100" alt="">
+  </div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brandbar db-brand" href="dashboard.html">
+        <img class="emblem logo" src="assets/dashboard-emblem.svg" width="44" height="44" alt="">
+        <span class="wordmark"><b>Insuracare</b><span>Protection, Perfected</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="navlink is-active" href="dashboard.html" aria-current="page">Overview</a>
+        <a class="navlink" href="#policies">Policies</a>
+        <a class="navlink" href="claim.html">Claims</a>
+        <a class="navlink" href="documents.html">Documents</a>
+        <a class="navlink" href="index.html">Get a quote</a>
+      </nav>
+      <div class="who">
+        <span class="avatar">RP</span>
+        <span class="who-name">R. Parr</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="wrap">
+      <section class="db-intro">
+        <p class="eyebrow">Household policy · Super tier</p>
+        <h1 class="h1" data-testid="greeting">Good afternoon, Mr. Incredible.</h1>
+        <p class="lede">Everything on your household plan, in one place — all five supers, the sitter rider, and one very fast teenager.</p>
+      </section>
+
+      <section class="stats" aria-label="Summary">
+        <div class="stat">
+          <p class="k">Active policies</p>
+          <p class="v">5</p>
+          <p class="s">Auto, Home, Liability, Umbrella, Sitter</p>
+        </div>
+        <div class="stat">
+          <p class="k">Next payment</p>
+          <p class="v">$1,284.60</p>
+          <p class="s">Due Sep 18, 2026</p>
+        </div>
+        <div class="stat">
+          <p class="k">Open claims</p>
+          <p class="v">7</p>
+          <p class="s">Three adjusters assigned</p>
+        </div>
+        <div class="stat">
+          <p class="k">Coverage score</p>
+          <p class="v">C−</p>
+          <p class="s">Under underwriting review</p>
+        </div>
+      </section>
+
+      <section class="db-section">
+        <h2 class="h2">What would you like to do?</h2>
+        <div class="tiles db-tiles">
+          <a class="tile" href="index.html" data-testid="tile-quote">
+            <img class="tile-ic" src="assets/dashboard-tile-auto.svg" width="38" height="38" alt="">
+            <h3 class="h3">Get an auto quote</h3>
+            <p>Two minutes, no credit check. Ask about the collateral-damage rider.</p>
+          </a>
+          <a class="tile" href="claim.html" data-testid="tile-claim">
+            <img class="tile-ic" src="assets/dashboard-tile-claim.svg" width="38" height="38" alt="">
+            <h3 class="h3">File a claim</h3>
+            <p>Report an incident, upload photos, and estimate the blast radius.</p>
+          </a>
+          <a class="tile" href="#idcard" data-testid="tile-idcard">
+            <img class="tile-ic" src="assets/dashboard-tile-idcard.svg" width="38" height="38" alt="">
+            <h3 class="h3">View ID cards</h3>
+            <p>Proof of insurance for every vehicle, cape and secret identity.</p>
+          </a>
+          <a class="tile" href="#pay" data-testid="tile-pay">
+            <img class="tile-ic" src="assets/dashboard-tile-payment.svg" width="38" height="38" alt="">
+            <h3 class="h3">Make a payment</h3>
+            <p>Pay now, or spread this quarter's structural repairs over 12 months.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="db-section db-last">
+        <h2 class="h2">Recent activity</h2>
+        <div class="card card-tight">
+          <div class="tablewrap">
+            <table class="table db-table" data-testid="activity-table">
+              <colgroup>
+                <col class="db-c-date"><col class="db-c-policy"><col><col class="db-c-amount"><col class="db-c-status">
+              </colgroup>
+              <thead>
+                <tr><th class="th">Date</th><th class="th">Policy</th><th class="th">Activity</th><th class="th">Amount</th><th class="th">Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="td">Sep 09, 2026</td><td class="td">Liability · IC-40121</td><td class="td">Claim #C-8842 — municipal water main flash-frozen</td><td class="td num">$84,200.00</td><td class="td"><span class="chip">In review</span></td></tr>
+                <tr><td class="td">Sep 08, 2026</td><td class="td">Auto · IC-40119</td><td class="td">Monthly premium</td><td class="td num">$1,284.60</td><td class="td"><span class="chip chip-ok">Paid</span></td></tr>
+                <tr><td class="td">Sep 05, 2026</td><td class="td">Property · IC-40120</td><td class="td">Claim #C-8841 — load-bearing wall relocated during rescue</td><td class="td num">$312,500.00</td><td class="td"><span class="chip chip-red">Escalated</span></td></tr>
+                <tr><td class="td">Sep 02, 2026</td><td class="td">Auto · IC-40119</td><td class="td">Claim #C-8839 — sedan compressed to one third of factory size</td><td class="td num">$41,900.00</td><td class="td"><span class="chip chip-ok">Paid</span></td></tr>
+                <tr><td class="td">Aug 29, 2026</td><td class="td">Liability · IC-40121</td><td class="td">Declarations page issued</td><td class="td num">—</td><td class="td"><span class="chip chip-teal">Document</span></td></tr>
+                <tr><td class="td">Aug 24, 2026</td><td class="td">Property · IC-40122</td><td class="td">Claim #C-8836 — roof failure, unscheduled rooftop apprehension</td><td class="td num">$128,000.00</td><td class="td"><span class="chip chip-red">Denied</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© 2026 Insuracare Mutual. Coverage subject to policy terms.</span>
+      <span class="ver">Build v1.0.0.0</span>
+    </div>
+  </footer>
+</div>
+<script>(function(){var f=function(){document.documentElement.classList.toggle('clean',location.hash==='#clean')};f();addEventListener('hashchange',f)})();</script>
+<script src="/i18n.js"></script>
+<script src="/switcher.js"></script>
+</body>
+</html>

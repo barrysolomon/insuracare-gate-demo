@@ -1,0 +1,20 @@
+{
+  "name": "insuracare-visual-gate-demo",
+  "private": true,
+  "description": "Applitools Eyes as a visual merge gate in GitHub Actions. Start at demo/VISUAL-GATE-DEMO.md.",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "scripts": {
+    "serve": "node server/index.mjs",
+    "test:server": "node --test 'server/**/*.test.mjs'",
+    "gate:install": "npm --prefix tests/visual-gate ci",
+    "gate": "npm --prefix tests/visual-gate test",
+    "demo:gate:bug": "node scripts/demo/gate.mjs bug",
+    "demo:gate:change": "node scripts/demo/gate.mjs change",
+    "demo:gate:reset": "node scripts/demo/gate.mjs reset",
+    "demo:gate:status": "node scripts/demo/gate.mjs status",
+    "demo:gate:pr": "node scripts/demo/gate.mjs pr",
+    "demo:gate:cleanup": "node scripts/demo/gate.mjs cleanup"
+  }
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "file": "subrogation-C-8842-water-main.pdf",
+    "docx": "subrogation-C-8842-water-main.docx",
+    "title": "Subrogation demand — City of Metroville",
+    "type": "Claim notice",
+    "date": "2026-09-09",
+    "policy": "Liability · IC-40121",
+    "ref": "C-8842",
+    "amount": "$84,200.00",
+    "status": "In review"
+  },
+  {
+    "file": "payment-receipt-2026-09-08.pdf",
+    "docx": "payment-receipt-2026-09-08.docx",
+    "title": "Payment receipt — thank you",
+    "type": "Receipt",
+    "date": "2026-09-08",
+    "policy": "Household · all policies",
+    "ref": "PMT-118204",
+    "amount": "$1,284.60",
+    "status": "Paid"
+  },
+  {
+    "file": "escalation-C-8841-wall.pdf",
+    "docx": "escalation-C-8841-wall.docx",
+    "title": "Claim escalated — load-bearing wall relocated",
+    "type": "Claim notice",
+    "date": "2026-09-05",
+    "policy": "Property · IC-40120",
+    "ref": "C-8841",
+    "amount": "$312,500.00",
+    "status": "Escalated"
+  },
+  {
+    "file": "claim-payment-C-8839-sedan.pdf",
+    "docx": "claim-payment-C-8839-sedan.docx",
+    "title": "Explanation of benefits — sedan compressed",
+    "type": "Claim payment",
+    "date": "2026-09-02",
+    "policy": "Auto · IC-40119",
+    "ref": "C-8839",
+    "amount": "$41,900.00",
+    "status": "Paid"
+  },
+  {
+    "file": "premium-invoice-2026-09.pdf",
+    "docx": "premium-invoice-2026-09.docx",
+    "title": "Premium invoice — September 2026",
+    "type": "Invoice",
+    "date": "2026-09-01",
+    "policy": "Household · all policies",
+    "ref": "INV-2026-09",
+    "amount": "$1,284.60",
+    "status": "Due Sep 18"
+  },
+  {
+    "file": "declarations-IC-40121-liability.pdf",
+    "docx": "declarations-IC-40121-liability.docx",
+    "title": "Declarations page — personal liability",
+    "type": "Policy document",
+    "date": "2026-08-29",
+    "policy": "Liability · IC-40121",
+    "ref": "DEC-40121",
+    "amount": "—",
+    "status": "Document"
+  },
+  {
+    "file": "claim-denial-C-8836-roof.pdf",
+    "docx": "claim-denial-C-8836-roof.docx",
+    "title": "Claim denial — roof failure",
+    "type": "Claim decision",
+    "date": "2026-08-24",
+    "policy": "Property · IC-40122",
+    "ref": "C-8836",
+    "amount": "$128,000.00",
+    "status": "Denied"
+  },
+  {
+    "file": "claim-denial-sansweet-v-parr.pdf",
+    "docx": "claim-denial-sansweet-v-parr.docx",
+    "title": "Liability defense declined — Sansweet v. Parr",
+    "type": "Claim decision",
+    "date": "2026-08-15",
+    "policy": "Liability · IC-40121",
+    "ref": "C-8790",
+    "amount": "—",
+    "status": "Denied"
+  },
+  {
+    "file": "underwriting-review-surcharge.pdf",
+    "docx": "underwriting-review-surcharge.docx",
+    "title": "Underwriting review — premium surcharge",
+    "type": "Policy notice",
+    "date": "2026-07-30",
+    "policy": "Household · all policies",
+    "ref": "UW-2026-031",
+    "amount": "+$175.00/mo",
+    "status": "Action needed"
+  },
+  {
+    "file": "reservation-of-rights-monorail.pdf",
+    "docx": "reservation-of-rights-monorail.docx",
+    "title": "Reservation of rights — Metroville elevated train",
+    "type": "Claim notice",
+    "date": "2026-07-12",
+    "policy": "Umbrella · IC-40122",
+    "ref": "C-8711",
+    "amount": "$2,400,000.00",
+    "status": "In review"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "name": "insuracare-visual-gate",
+  "private": true,
+  "description": "The visual-gate demo: three Eyes checkpoints that block a PR on an unreviewed visual change (demo/VISUAL-GATE-DEMO.md). Own package so CI installs three packages, not the whole repo.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "devDependencies": {
+    "@applitools/eyes-playwright": "1.52.0",
+    "@playwright/test": "1.63.0",
+    "dotenv": "16.6.1"
+  }
+}

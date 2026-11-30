@@ -1,0 +1,317 @@
+/* ==========================================================================
+   INSURACARE — design system
+   Mid-century retro-super: signal red, atomic gold, charcoal, cream.
+   Identical for v1 and v2. Every visual is class-driven so the two builds
+   render pixel-for-pixel the same while their markup differs completely.
+   ========================================================================== */
+
+:root{
+  --ink:#1B1512;
+  --ink-2:#4A3F38;
+  --cream:#F6F0E4;
+  --cream-2:#EFE6D4;
+  --paper:#FFFDF8;
+  --red:#C8102E;
+  --red-dk:#9C0C23;
+  --gold:#F2A900;
+  --gold-dk:#C98A00;
+  --teal:#12605E;
+  --line:#D9CDB6;
+  --line-dk:#1B1512;
+  --ok:#1D6B3A;
+  --ok-bg:#E4F1E5;
+  --shadow:0 2px 0 var(--line-dk);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+form{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* Roboto (variable, Latin subset, SIL OFL 1.1 — fonts/Roboto-LICENSE.txt): the face the Figma
+   designs use, self-hosted so the page and the design render the same glyphs on every OS.
+   block, not swap: a check never captures a fallback face mid-load. */
+@font-face{
+  font-family:"Roboto";font-style:normal;font-weight:100 900;font-display:block;
+  src:url(fonts/roboto-latin-wght.woff2) format("woff2-variations"),url(fonts/roboto-latin-wght.woff2) format("woff2");
+}
+
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font:16px/1.5 "Roboto","Segoe UI",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* --- atomic-age backdrop ------------------------------------------------ */
+.bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(1200px 600px at 78% -10%, rgba(242,169,0,.28), transparent 62%),
+    radial-gradient(900px 520px at 8% 108%, rgba(200,16,46,.16), transparent 60%),
+    var(--cream);
+}
+.bg::before{
+  content:"";position:absolute;top:-380px;right:-320px;width:1100px;height:1100px;
+  background:repeating-conic-gradient(from 12deg at 50% 50%,
+    rgba(200,16,46,.055) 0deg 7deg, transparent 7deg 22deg);
+  border-radius:50%;
+}
+
+.stripe{
+  position:fixed;left:0;right:0;bottom:0;height:5px;z-index:2;
+  background:linear-gradient(90deg,var(--red) 0 34%,var(--gold) 34% 67%,var(--teal) 67% 100%);
+}
+
+/* --- shell -------------------------------------------------------------- */
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+.wrap-narrow{max-width:520px}
+.main{flex:1 0 auto;padding:36px 0 56px}
+
+/* --- brand -------------------------------------------------------------- */
+.brandbar{display:flex;align-items:center;gap:13px}
+.emblem{width:44px;height:44px;flex:none;display:block}
+/* The wordmark is Roboto like the rest, as in Figma (Figma wins, 2026-10-13); v2/v3 keep Avenir Next. */
+.wordmark{display:flex;flex-direction:column;line-height:1;font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif}
+.wordmark b{
+  font-size:22px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+}
+.wordmark span{
+  font-size:9.5px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--red);margin-top:5px;
+  /* one line, as in Figma: the topbar squeezed it to two at 768px (2026-10-12) */
+  white-space:nowrap;
+}
+
+/* --- top bar ------------------------------------------------------------ */
+.topbar{
+  background:var(--ink);color:var(--cream);
+  border-bottom:4px solid var(--red);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;padding-bottom:4px}
+.topbar .wordmark b{color:var(--cream)}
+.topbar .wordmark span{color:var(--gold)}
+.nav{display:flex;align-items:center;gap:26px}
+.navlink{
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cream);text-decoration:none;padding:6px 0;line-height:normal;
+  cursor:pointer;
+}
+.navlink.is-active{border-bottom:2px solid var(--gold);color:var(--gold)}
+/* Figma (Chrome/Top bar 10:7) places the nav by a 236px lockup and drops the
+   trailing letter-space from each link box, so desktop sizes the lockup slot
+   to Figma's 236px. */
+@media (min-width:1025px){
+  .topbar .brandbar{flex:0 0 236px;min-width:0}
+  .navlink{margin-right:-.14em}
+}
+.who{display:flex;align-items:center;gap:10px}
+.avatar{
+  width:32px;height:32px;border-radius:50%;flex:none;
+  background:var(--gold);color:var(--ink);
+  font-size:12px;font-weight:800;letter-spacing:.04em;
+  display:flex;align-items:center;justify-content:center;
+}
+.who-name{font-size:13px;font-weight:600;color:var(--cream)}
+
+/* --- headings ----------------------------------------------------------- */
+.eyebrow{
+  font-size:10.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;line-height:normal;
+  color:var(--red);margin:0 0 16px;
+}
+.h1{
+  font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.06;
+  margin:0 0 10px;
+}
+.h2{
+  font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;line-height:normal;
+  margin:0 0 16px;padding-bottom:9px;border-bottom:2px solid var(--ink);
+}
+.h3{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:normal;margin:0 0 5px}
+.lede{font-size:15px;line-height:22.5px;color:var(--ink-2);margin:0 0 28px;max-width:620px}
+
+/* --- card --------------------------------------------------------------- */
+.card{
+  background:var(--paper);
+  border:2px solid var(--ink);
+  box-shadow:6px 6px 0 rgba(27,21,18,.14);
+  padding:28px;
+}
+.card-cut{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);box-shadow:none}
+.card-tight{padding:24px}
+
+/* --- fields ------------------------------------------------------------- */
+.section{margin-bottom:28px}
+.grid{display:flex;flex-wrap:wrap;gap:16px}
+.field{display:flex;flex-direction:column;flex:1 1 220px;min-width:0}
+.field-sm{flex:0 1 148px}
+.lbl{
+  display:block;font-size:11px;font-weight:800;letter-spacing:.08em;line-height:normal;
+  text-transform:uppercase;color:var(--ink-2);margin:0 0 7px;
+}
+.ctl{
+  width:100%;height:48px;padding:10px 13px;margin:0;
+  background:var(--cream-2);color:var(--ink);
+  border:2px solid var(--ink);border-radius:0;
+  font-size:15px;line-height:20px;
+  appearance:none;-webkit-appearance:none;
+}
+select.ctl{
+  padding-right:36px;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='9'%3E%3Cpath fill='%231B1512' d='M1.5 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;
+}
+.ctl::placeholder{color:#9A8C7C;opacity:1}
+.ctl:focus{outline:3px solid var(--gold);outline-offset:0}
+
+.opts{display:flex;gap:24px}
+.opt{display:flex;align-items:center;gap:8px}
+.opt input{width:17px;height:17px;margin:0;flex:none;accent-color:var(--red)}
+.optlbl{font-size:14px;line-height:20px;cursor:pointer}
+.check{display:flex;align-items:center;gap:9px}
+.check input{width:17px;height:17px;margin:0;flex:none;accent-color:var(--red)}
+
+/* --- buttons ------------------------------------------------------------ */
+.btn{
+  display:inline-block;margin:0;padding:15px calc(28px - .14em) 15px 28px;
+  background:var(--red);color:#fff;
+  border:2px solid var(--ink);border-radius:0;
+  font-size:13px;font-weight:800;letter-spacing:.06em;line-height:18px;
+  text-transform:uppercase;text-align:center;text-decoration:none;
+  cursor:pointer;user-select:none;-webkit-user-select:none;
+  appearance:none;-webkit-appearance:none;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.btn:focus{outline:3px solid var(--gold);outline-offset:2px}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-wide{display:block;width:100%}
+.btn-sm{padding:9px 16px;font-size:11px;letter-spacing:.12em;box-shadow:3px 3px 0 var(--ink)}
+
+.actions{
+  display:flex;align-items:center;gap:18px;
+  padding-top:24px;border-top:2px solid var(--line);
+  overflow:visible; /* Figma Actions 10:116 clips its content, incl. the button shadow */
+}
+.note{font-size:13px;color:var(--ink-2)}
+
+/* --- dashboard tiles ---------------------------------------------------- */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:34px}
+.tile{
+  flex:1 1 232px;min-width:0;
+  background:var(--paper);border:2px solid var(--ink);
+  box-shadow:5px 5px 0 rgba(27,21,18,.13);
+  padding:22px;text-decoration:none;color:var(--ink);
+  display:block;cursor:pointer;
+}
+.tile-ic{
+  width:38px;height:38px;margin-bottom:13px;display:block;
+}
+.tile p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:20px}
+
+.stats{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:34px}
+.stat{
+  flex:1 1 190px;min-width:0;
+  background:var(--ink);color:var(--cream);
+  border:2px solid var(--ink);padding:20px 22px;
+}
+.stat .k{
+  font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 6px;line-height:12px;
+}
+.stat .v{font-size:27px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:30px}
+.stat .s{font-size:12px;color:#BDB0A0;margin:6px 0 0;line-height:14px}
+
+/* --- table -------------------------------------------------------------- */
+.tablewrap{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table .th,.table .td{
+  text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);
+  vertical-align:middle;
+}
+.table .th{
+  font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink);background:var(--cream-2);border-bottom:2px solid var(--ink);
+  line-height:12px;
+}
+.table .num{font-variant-numeric:tabular-nums}
+
+.chip{
+  display:inline-block;padding:5.5px 11.5px;line-height:normal;
+  font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  border:1.5px solid var(--ink);background:var(--gold);color:var(--ink);
+}
+.chip-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.chip-red{background:#FBE3E6;color:var(--red-dk);border-color:var(--red-dk)}
+.chip-teal{background:#DCEDEC;color:var(--teal);border-color:var(--teal)}
+
+/* --- login -------------------------------------------------------------- */
+.login-page{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:40px 24px;position:relative;z-index:1;
+}
+.login-box{width:100%;max-width:440px}
+.login-head{text-align:center;margin-bottom:26px}
+.login-head .brandbar{justify-content:center;margin-bottom:27px}
+.login-title{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:normal;margin:0 0 7px}
+.login-sub{font-size:14px;line-height:1.43;color:var(--ink-2);margin:0}
+.rowsplit{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.link{
+  color:var(--red);font-size:13px;font-weight:700;text-decoration:none;
+  border-bottom:1.5px solid var(--red);cursor:pointer;
+}
+.hr{
+  display:flex;align-items:center;gap:14px;margin:24px 0;line-height:12px;
+  font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-2);
+}
+.hr::before,.hr::after{content:"";flex:1;height:2px;background:var(--line)}
+
+/* --- result banner ------------------------------------------------------ */
+.result{
+  display:none;margin-top:24px;padding:15px 18px;
+  background:var(--ok-bg);border:2px solid var(--ok);color:var(--ok);
+  font-size:14px;font-weight:700;
+}
+.result.on{display:block}
+
+/* --- footer ------------------------------------------------------------- */
+.foot{
+  flex:none;color:#A99C8C;padding-top:5px;
+  background-color:var(--ink);
+  background-image:linear-gradient(90deg,var(--red) 0 34%,var(--gold) 34% 67%,var(--teal) 67% 100%);
+  background-repeat:no-repeat;background-size:100% 5px;background-position:top left;
+}
+.foot .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  height:58px;font-size:12px;
+}
+.foot .ver{letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+
+@media (max-width:720px){
+  .h1{font-size:29px}
+  .topbar .wrap{height:auto;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;gap:12px}
+  .nav{gap:18px;order:3;width:100%}
+}
+
+/* ---- RESPONSIVE REFLOW · the user chip covers the nav as the page narrows --
+   Tablet band only (721–1024px); desktop and the 720px phone layout are
+   untouched. The nav stops shrinking and keeps a fixed offset from the brand,
+   while the user chip is pinned to the bar's right edge on an opaque ink pad.
+   Above ~910px there is room for both; below it the chip slides over the nav
+   and covers "Get a quote", then "Documents", a little more with every pixel.
+   Every element is still in the DOM, visible and clickable by locator, so only
+   a render at that width sees it. */
+@media (min-width:721px) and (max-width:1024px){
+  .topbar .wrap{position:relative;justify-content:flex-start}
+  .topbar .nav{flex:none;white-space:nowrap;margin-left:40px}
+  .topbar .who{
+    position:absolute;right:24px;top:50%;transform:translateY(-50%);z-index:1;
+    background:var(--ink);padding-left:18px;
+  }
+}
+
+/* Build version and logo are the only things that intentionally differ
+   between v1 and v2; append #clean to the URL to hide both. */
+html.clean .ver,html.clean .logo{visibility:hidden}

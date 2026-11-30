@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- InsuraCare demo pages for every build (v1, v2, v3, v4), served by `npm run serve` (http-server on :8181). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://localhost:8181/</loc></url>
+  <url><loc>http://localhost:8181/v1/login.html</loc></url>
+  <url><loc>http://localhost:8181/v1/dashboard.html</loc></url>
+  <url><loc>http://localhost:8181/v1/index.html</loc></url>
+  <url><loc>http://localhost:8181/v1/documents.html</loc></url>
+  <url><loc>http://localhost:8181/v2/login.html</loc></url>
+  <url><loc>http://localhost:8181/v2/dashboard.html</loc></url>
+  <url><loc>http://localhost:8181/v2/index.html</loc></url>
+  <url><loc>http://localhost:8181/v2/documents.html</loc></url>
+  <url><loc>http://localhost:8181/v3/login.html</loc></url>
+  <url><loc>http://localhost:8181/v3/dashboard.html</loc></url>
+  <url><loc>http://localhost:8181/v3/index.html</loc></url>
+  <url><loc>http://localhost:8181/v3/documents.html</loc></url>
+  <url><loc>http://localhost:8181/v4/index.html</loc></url>
+  <url><loc>http://localhost:8181/v4/login.html</loc></url>
+  <url><loc>http://localhost:8181/v4/dashboard.html</loc></url>
+  <url><loc>http://localhost:8181/v4/documents.html</loc></url>
+  <url><loc>http://localhost:8181/v4/claim.html</loc></url>
+</urlset>

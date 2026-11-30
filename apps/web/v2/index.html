@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="title.quote">Auto quote — Insuracare</title>
+<link rel="stylesheet" href="shared.css">
+<style>ic-secure{display:block;width:100%}</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="shell">
+
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brandbar">
+        <svg class="emblem logo" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+          <path d="M22 2 40 9v14c0 9.5-7.3 16.6-18 19C11.3 39.6 4 32.5 4 23V9L22 2Z" fill="#1F4E9C" stroke="#1B1512" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M22 8.5 34 13v9.6c0 6.6-5 11.6-12 13.4-7-1.8-12-6.8-12-13.4V13L22 8.5Z" fill="#F2A900"/>
+          <path d="M24.5 12.5 14 24h6.4l-1 8L30 20.5h-6.4l.9-8Z" fill="#1B1512"/>
+        </svg>
+        <span class="wordmark"><b>Insuracare</b><span data-i18n="brand.tagline">Protection, Perfected</span></span>
+      </div>
+      <div class="nav">
+        <span class="navlink" data-qa="n1" tabindex="0" data-i18n="nav.overview">Overview</span>
+        <span class="navlink" data-qa="n2" tabindex="0" data-i18n="nav.policies">Policies</span>
+        <span class="navlink" data-qa="n3" tabindex="0" data-i18n="nav.claims">Claims</span>
+        <span class="navlink" data-qa="n4" tabindex="0" data-i18n="common.documents">Documents</span>
+        <span class="navlink is-active" data-qa="n5" tabindex="0" data-i18n="nav.quote">Get a quote</span>
+      </div>
+      <div class="who">
+        <span class="avatar">RP</span>
+        <span class="who-name">R. Parr</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="wrap">
+
+      <div class="eyebrow" data-i18n="quote.eyebrow">New business · Personal auto, super household</div>
+      <div class="h1" data-i18n="quote.heading">Auto policy quote</div>
+      <div class="lede" data-i18n="quote.lede">Tell us about the primary driver and vehicle. Takes about two minutes, and we
+        never ask what happened to the last one.</div>
+
+      <div class="card card-cut">
+        <div id="qx_frm" data-qa="qf">
+
+          <div class="section">
+            <div class="h2" data-i18n="quote.driver">Driver information</div>
+            <div class="grid">
+              <div class="field" style="order:2">
+                <div class="xtra"><div class="xtra2">
+                  <div class="lbl" data-i18n="quote.lastName">Last name</div>
+                  <input class="ctl" type="text" id="qx_02" name="qx_02"
+                         data-qa="c2" placeholder="Parr" autocomplete="family-name">
+                </div></div>
+              </div>
+              <div class="field" style="order:1">
+                <div class="lbl" data-i18n="quote.firstName">First name</div>
+                <input class="ctl" type="text" id="qx_01" name="qx_01"
+                       data-qa="c1" placeholder="Robert" autocomplete="given-name">
+              </div>
+            </div>
+            <div class="grid" style="margin-top:16px">
+              <div class="field">
+                <ic-secure></ic-secure>
+              </div>
+              <div class="field">
+                <div class="lbl" data-i18n="quote.dob">Date of birth</div>
+                <input class="ctl" type="text" id="qx_04" name="qx_04"
+                       data-qa="c4" placeholder="MM/DD/YYYY" data-i18n-attr="placeholder:quote.dobPlaceholder">
+              </div>
+              <div class="field field-sm">
+                <div class="lbl" data-i18n="quote.zip">ZIP code</div>
+                <input class="ctl" type="text" id="qx_05" name="qx_05"
+                       data-qa="c5" placeholder="80301" inputmode="numeric">
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="h2" data-i18n="quote.vehicle">Vehicle</div>
+            <div class="grid">
+              <div class="field field-sm">
+                <div class="lbl" data-i18n="quote.vehicleYear">Vehicle year</div>
+                <select class="ctl" id="qx_06" name="qx_06" data-qa="c6">
+                  <option value="" data-i18n="quote.select">Select</option>
+                  <option>2019</option><option>2020</option><option>2021</option>
+                  <option>2022</option><option>2023</option><option>2024</option>
+                </select>
+              </div>
+              <div class="field">
+                <div class="lbl" data-i18n="quote.vehicleMake">Vehicle make</div>
+                <input class="ctl" type="text" id="qx_07" name="qx_07"
+                       data-qa="c7" placeholder="Incredibile">
+              </div>
+              <div class="field">
+                <div class="lbl" data-i18n="quote.vin">VIN (optional)</div>
+                <input class="ctl" type="text" id="qx_08" name="qx_08"
+                       data-qa="c8" placeholder="1NCRD8L3M0B1L3007">
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="h2" data-i18n="quote.coverage">Coverage</div>
+            <div class="opts">
+              <span class="opt">
+                <input type="radio" id="rx_a" name="cvg" value="basic">
+                <span class="optlbl" data-i18n="quote.basic">Basic</span>
+              </span>
+              <span class="opt">
+                <input type="radio" id="rx_b" name="cvg" value="standard">
+                <span class="optlbl" data-i18n="quote.standard">Standard</span>
+              </span>
+              <span class="opt">
+                <input type="radio" id="rx_c" name="cvg" value="premium">
+                <span class="optlbl" data-i18n="quote.premium">Premium</span>
+              </span>
+            </div>
+            <div class="check" style="margin-top:18px">
+              <input type="checkbox" id="rx_p" name="rx_p" data-qa="cp">
+              <span class="optlbl" data-i18n="quote.paperless">Paperless billing</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <div class="btn" id="qx_go" data-qa="go" tabindex="0" data-i18n="quote.submit">Get quote</div>
+            <span class="note" data-i18n="quote.noCredit">No credit check required.</span>
+          </div>
+
+        </div>
+
+        <div class="result" id="qx_result" data-qa="res"></div>
+        <!-- The quote as a PDF (see /quote-pdf.js): shown with the result banner. View opens
+             it in the browser's PDF viewer; Download saves it. Both hrefs are filled in
+             when the quote is generated. -->
+        <div class="pdf-links" id="pdfLinks" data-testid="pdf-links" style="display:none;margin-top:16px">
+          <a class="btn" id="viewPdf" data-testid="view-pdf" target="_blank" rel="noopener" data-i18n="quote.viewPdf">View quote PDF</a>
+          <a class="btn btn-gold" id="downloadPdf" data-testid="download-pdf" style="margin-left:12px" data-i18n="quote.downloadPdf">Download PDF</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="wrap">
+      <span data-i18n="footer.copyright">&copy; 2026 Insuracare Mutual. Coverage subject to policy terms.</span>
+      <span class="ver" data-i18n="footer.build" data-i18n-vars='{"version":"v1.0.1.0"}'>Build v1.0.1.0</span>
+    </div>
+  </div>
+
+</div>
+
+<script src="/quote-engine.js"></script>
+<script src="result.js"></script>
+<script>
+  class IcSecure extends HTMLElement {
+    connectedCallback() {
+      this.attachShadow({ mode: 'open' }).innerHTML = `
+        <style>
+          :host{display:block;width:100%}
+          .lbl{display:block;margin:0 0 7px;
+               font:800 11px/1.5 "Roboto","Segoe UI",Helvetica,Arial,sans-serif;
+               letter-spacing:.13em;text-transform:uppercase;color:#4A3F38}
+          .ctl{width:100%;height:44px;padding:10px 13px;margin:0;box-sizing:border-box;
+               background:#EFE6D4;color:#1B1512;border:2px solid #1B1512;border-radius:0;
+               font:15px/20px "Roboto","Segoe UI",Helvetica,Arial,sans-serif;
+               appearance:none;-webkit-appearance:none}
+          .ctl::placeholder{color:#9A8C7C;opacity:1}
+          .ctl:focus{outline:3px solid #F2A900;outline-offset:0}
+        </style>
+        <label class="lbl" for="qx_email" data-i18n="quote.email">Email address</label>
+        <input class="ctl" type="email" id="qx_email"
+               placeholder="r.parr@example.com" autocomplete="email">
+      `;
+    }
+  }
+  customElements.define('ic-secure', IcSecure);
+
+  var go = document.getElementById('qx_go');
+  go.addEventListener('click', function () { window.showQuoteResult(); });
+  go.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.showQuoteResult(); }
+  });
+  var nav = { n1: 'dashboard.html', n4: 'documents.html', n5: 'index.html' };
+  document.querySelectorAll('[data-qa]').forEach(function (el) {
+    var dest = nav[el.getAttribute('data-qa')];
+    if (dest) el.addEventListener('click', function () { location.href = dest; });
+  });
+</script>
+<script>(function(){var f=function(){document.documentElement.classList.toggle('clean',location.hash==='#clean')};f();addEventListener('hashchange',f)})();</script>
+<script src="/quote-pdf-layout.js"></script>
+<script src="quote-pdf-build.js"></script>
+<script src="/quote-pdf.js"></script>
+<script src="/i18n.js"></script>
+<script src="/switcher.js"></script>
+</body>
+</html>
