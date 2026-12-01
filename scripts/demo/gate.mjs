@@ -41,7 +41,9 @@ const read = () => readFileSync(FILE, 'utf8');
 const has = (css, name) => css.includes(`gate-demo:${name}`);
 const without = (css, name) => css.split('\n').filter((l) => !l.includes(`gate-demo:${name}`)).join('\n');
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim();
-const gh = (...args) => execFileSync('gh', args, { cwd: ROOT, encoding: 'utf8' }).trim();
+// stderr is captured, not shown: gh prints a multi-line "gh event listen" hint on every PR command,
+// which is noise in front of an audience. A failing gh call still throws with its stderr.
+const gh = (...args) => execFileSync('gh', args, { cwd: ROOT, encoding: 'utf8', stdio: 'pipe' }).trim();
 
 function apply(name) {
   const css = read();

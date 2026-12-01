@@ -20,16 +20,33 @@ What was verified on 2026-11-30, and what was not. Each `TODO(verify)` in the de
 - The export (`npm run demo:gate:export`) cold-starts: `gate:install` takes about 8 s, the gate passes 3/3,
   and the server tests pass 66/66.
 - The Applitools GitHub App posts `tests/applitools` and `scm/applitools` on this repo (seen on PR #5, 2026-10-22).
+- **Beat 1 in CI (2026-12-01, export repo `barrysolomon/insuracare-gate-demo`):** a push to `main` gave 3 **New**,
+  saved, with the job green. The environment was Linux and the branch `barrysolomon/insuracare-gate-demo/main`.
+  The first push (2026-11-30) had come up **3 Unresolved**. Laptop runs had seeded the baseline, and every run
+  reported "Windows 10.0" (the Desktop Chrome user agent), so CI's Linux render was compared with a macOS one.
+  Fixed by setting `hostOS` to the real OS in `tests/visual-gate/playwright.config.js`. A local run after the fix
+  saved 3 New under its own Mac environment.
+- **A PR with no SCM link fails closed:** with no baseline found for the PR branch, `saveNewTests: false` makes
+  all 3 checkpoints **New** (`NewTestError`), so the job is red even with no visual change. Seen on export PRs #1–#3.
 
 ## Not verified yet
 
-1. **The GitHub side of Beats 1, 3 and 4 has never run with this workflow.** That covers statuses on the
-   push to `main`, the red PR, and the flip after accept with no re-run. Blocked on: the commit, and a
-   repo where branch protection works.
+1. **The GitHub side of Beats 3 and 4 has never run with this workflow.** That covers the red PR, the required
+   checks, and the flip after accept with no re-run. Beat 1 is verified (above). Blocked on #3, which is why
+   Barry parked the live beats on 2026-12-01. The rehearsal never produced the App's statuses, so branch
+   protection was not set on the export's `main` either.
 2. **Which repo hosts the live demo.** Branch protection is refused on `barrysolomon/insuracare-demo`
    and on the `applitools` org, because both are private repos on free plans. Proposed: a public repo made
    with `npm run demo:gate:export`. The alternative is GitHub Pro on the personal account.
-3. **The Applitools GitHub App install path** from the Eyes dashboard: the exact menu labels.
+3. **Linking a new repo to the Applitools GitHub App. This is the blocker.** Barry granted the App access to
+   `insuracare-gate-demo` on GitHub, then added the repo in the Eyes GitHub integration. Even so, three fresh PRs
+   (#1–#3) and one job re-run got **no** `tests/applitools` or `scm/applitools` status. In every run, the server's
+   `update-if-scm` reply (`POST /api/scm-integrations/batches/<sha>/update-if-scm`, 202) echoed the source branch
+   but gave an empty target: `parentBranchName: 'barrysolomon/insuracare-gate-demo/'`. The Eyes account
+   (`tmYfYglZ…`) and the workflow env are the same as `insuracare-demo`, where PR #5 does get both statuses. Still
+   open: what the Eyes integration page shows for the two repos (team, enabled state), whether it needs a
+   refresh or time, and the exact menu labels. The Eyes REST API has no listing for SCM integrations
+   (`/api/scm-integrations` returns 404).
 4. **Test Manager labels** for deleting an app's tests or baselines (full reset), and whether Reject
    needs **Save** before the status updates.
 5. **Re-running the failed job after an accept:** whether it joins the closed `<sha>` batch or opens a

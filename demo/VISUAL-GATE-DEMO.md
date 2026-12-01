@@ -33,7 +33,7 @@ Presenter script: [TALK-TRACK.md](TALK-TRACK.md). Unverified points: [OPEN-QUEST
 | 2 | **Toolchain:** Node 24.20 (`nvm install` reads `.nvmrc`), git, and the [GitHub CLI](https://cli.github.com) signed in (`gh auth status`). You don't need Chrome: Playwright downloads its own Chromium. | 5 min |
 | 3 | **Your own demo repo** (see below). | 5 min |
 | 4 | **The API key as a repo secret.** In the demo repo, run `gh secret set APPLITOOLS_API_KEY` and paste the key. | 1 min |
-| 5 | **Install the Applitools GitHub App** and grant it access to the demo repo. Start in the Eyes dashboard's GitHub integration page. For a private repo, select it explicitly when GitHub asks which repositories to allow. `TODO(verify)`: the exact menu path. | 5 min |
+| 5 | **Connect the repo to Eyes, on both sides.** On GitHub, grant the Applitools GitHub App access to the demo repo (Settings → Applications → Applitools → Configure → Repository access). In Eyes, add the repo to the GitHub integration as well. Then check that it worked: the rehearsal PR in step 7 must get a `tests/applitools` status. If it doesn't, see "No `tests/applitools` status" in Troubleshooting. `TODO(verify)`: the Eyes menu path, and what else the link needs (see [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) #3). | 5 min |
 | 6 | **Seed the baseline** (Beat 1 below): push `main`. | 3 min |
 | 7 | **Rehearsal PR**, so the App's statuses exist on the repo: run `npm run demo:gate:pr -- change` and wait for `tests/applitools` to appear on the PR. | 3 min |
 | 8 | **Branch protection on `main`.** Go to Settings → Branches → Add rule (or Rules → Rulesets). Turn on **Require status checks to pass**, then search for and add **`tests/applitools`** and **`scm/applitools`**. GitHub only offers checks it has seen in the last week, which is why step 7 comes first. Do **not** make the Actions job required: see Beat 4. | 3 min |
@@ -73,6 +73,9 @@ npm run gate                     # starts its own server on :8383, runs the 3 ch
   your shell profile can't send runs to the wrong account. With no `.env`, the exported key is used.
 - The gate starts its own app server on port 8383 (`GATE_PORT` changes it). You don't run `npm run serve`.
 - Local runs land in their own batch, "InsuraCare Visual Gate", and never touch a PR's status.
+- Baselines are kept per host OS (`hostOS` in `playwright.config.js`), because fonts render differently
+  on macOS and on CI's Linux. The first local run on a laptop saves its own **New** baseline, and it never
+  becomes the baseline CI compares against.
 
 ## 3. The demo, four beats
 
@@ -94,8 +97,10 @@ git push origin main             # or the export's first push
   3 passed
   ```
 - **Test Manager:** a batch named `InsuraCare Visual Gate · main` with 3 tests in **New** status, saved as the
-  baseline automatically. Pushes to `main` set `saveNewTests: true`.
-- **GitHub:** the job is green on the `main` commit.
+  baseline automatically. Pushes to `main` set `saveNewTests: true`. The environment is **Linux**, and the
+  branch is `<owner>/<repo>/main`. Verified on 2026-12-01.
+- **GitHub:** the job is green on the `main` commit. The App posted no status on that push commit. Its link
+  to the repo wasn't working at the time, so this isn't proof that it never posts on pushes.
 
 ### Beat 2: run again with no change (no false alarms)
 
@@ -177,14 +182,15 @@ the exact page and menu labels.
 | Beat 1 says **Passed**, not **New** | a baseline already exists for this app and these test names, from an earlier run or another presenter on the same Eyes account | full reset, or set `GATE_APP_NAME=<your name> Gate` (locally and as an Actions env) |
 | Job fails at "Check the Applitools key is set" | the `APPLITOOLS_API_KEY` repo secret is missing | `gh secret set APPLITOOLS_API_KEY` |
 | Eyes 401 or 403 in the log | wrong key, or a key from a different Eyes account or server | check the key; set the `APPLITOOLS_SERVER_URL` secret for a dedicated cloud |
-| No `tests/applitools` status on the PR | the GitHub App isn't installed on this repo, or wasn't granted access to this **private** repo | Eyes → GitHub integration → add the repo; on GitHub: Settings → Applications → Applitools → Repository access |
+| No `tests/applitools` status on the PR, and every checkpoint is **New** (`NewTestError`) | Eyes doesn't know the PR's target branch, so it can't fall back to `main`'s baseline and has no PR to post to. To confirm, download the job's `applitools-logs` artifact: the `updateIfScm` reply has `parentBranchName: '<owner>/<repo>/'`, with nothing after the last slash | connect the repo on both sides (setup step 5), then open a **new** PR. A re-run doesn't help. Seen on the export on 2026-12-01, and still unsolved: see [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) #3 |
+| Beat 1 shows every checkpoint **Unresolved**, not New | a laptop run seeded the baseline, and CI renders on Linux. Before the `hostOS` setting, every run reported "Windows 10.0", the Desktop Chrome device's user agent, so laptop and CI runs shared one baseline | keep `hostOS` in `playwright.config.js`. A baseline already polluted this way needs the full reset |
 | Status shows but the merge button is not blocked | the required checks aren't configured, or the repo is private on a free plan | setup step 8; see "Your demo repo" |
 | Status stays pending | the batch was never closed | check the "Close the Eyes batch" step in the job log |
 | `tests/applitools` red although every step passed | another job wrote to the same `<sha>` batch | only this workflow may use the SHA as its batch id |
 | A page diffs on every run (flaky) | dynamic content | the three pages have none: the quote reference and premium are derived from the fixed form data. If you add a page with timestamps or rotating content, add an Eyes region for it rather than lowering the match level |
 | Quote result diffs after a year boundary | the premium depends on the driver's age, which comes from the fixed date of birth and today's date | accept the new premium once |
 | `port 8383 already in use` | an earlier run is still serving | stop it, or set `GATE_PORT` |
-| Locally the test passes but the job fails on Unresolved | expected: local runs and CI runs have their own batches and SCM branches | review the CI batch |
+| Locally the test passes but the job fails on Unresolved | expected: local runs and CI runs have their own batches, SCM branches and OS baselines | review the CI batch |
 
 ### The failTestsOnDiff default
 
