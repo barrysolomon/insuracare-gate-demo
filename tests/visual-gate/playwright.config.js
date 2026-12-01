@@ -63,6 +63,11 @@ export default defineConfig({
       // A PR may not introduce an unreviewed page: with no baseline the test fails (New) instead of
       // saving itself. Pushes to main and local runs save new tests, which is how Beat 1 seeds.
       saveNewTests: !isPullRequest,
+      // The real host OS, so a laptop run and a CI run never share a baseline. Fonts render
+      // differently on macOS and Linux, and the Desktop Chrome device's user agent reports
+      // "Windows 10.0" on both: without this, a local run seeds the baseline that CI then
+      // diffs against on every checkpoint (seen on the export's first push, 2026-11-30).
+      hostOS: { darwin: 'Mac OS X', linux: 'Linux', win32: 'Windows' }[process.platform] || process.platform,
       // Checkpoints only; never open the NLP debugging port.
       nlpOptions: { enabled: false },
     },
