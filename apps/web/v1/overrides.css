@@ -1,3 +1,4 @@
 /* Site-wide overrides, loaded after shared.css on the quote and dashboard pages.
    Empty on main. The visual-gate demo (demo/VISUAL-GATE-DEMO.md) writes its changes here
    with npm run demo:gate:bug / demo:gate:change, and takes them out with demo:gate:reset. */
+.stat:first-child .v::after{content:"Paid up";display:inline-block;margin-left:12px;vertical-align:5px;padding:4px 9px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:normal;background:var(--ok-bg);color:var(--ok);border:1.5px solid var(--ok)} /* gate-demo:change */
